@@ -57,12 +57,13 @@ pipeline{
 
     stages{
 
-        stage("Secret scanning"){
-            steps{
-                sh 'gitleaks git . --redact --report-format json --report-path gitleaks-report.json -v || true'
-                sh 'cat gitleaks-report.json'
-            }
-        }
+       stage("Secret scanning"){
+    steps{
+        sh 'gitleaks detect --source . --redact --report-format json --report-path gitleaks-report.json -v || true'
+        sh 'cat gitleaks-report.json'
+    }
+}
+
 
         stage("Code scanning"){
             steps{
